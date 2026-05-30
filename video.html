@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Videos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            background: #eefbf0;
+            overflow-x: hidden;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 60vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('https://htmlcolorcodes.com/assets/images/colors/light-green-color-solid-background-1920x1080.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 75px;
+            text-shadow: 0 0 20px black;
+        }
+
+        .hero p {
+            color: #eee;
+            font-size: 24px;
+            margin-top: 20px;
+        }
+
+
+        /* TITLE */
+
+        .title {
+            text-align: center;
+            color: #14532d;
+            font-size: 55px;
+            margin: 80px 0 50px;
+        }
+
+        /* VIDEOS */
+
+        .videos {
+            padding: 0 8% 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .content h2 {
+            color: #166534;
+            margin-bottom: 15px;
+            font-size: 30px;
+        }
+
+        .content p {
+            color: #444;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* TIP */
+
+        .tip {
+            background: #dcfce7;
+            padding: 15px;
+            border-radius: 15px;
+            color: #14532d;
+            font-weight: bold;
+        }
+
+        /* INFO SECTION */
+
+        .info {
+            margin: 0 8% 80px;
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .info h1 {
+            color: #14532d;
+            font-size: 50px;
+            margin-bottom: 25px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: #f0fdf4;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        .info-card h2 {
+            color: #166534;
+            margin-bottom: 15px;
+        }
+
+        /* MOVING BAR */
+
+        .ticker {
+            width: 100%;
+            background: #14532d;
+            color: white;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 18px 0;
+        }
+
+        .ticker-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: move 20s linear infinite;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        @keyframes move {
+
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #14532d;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        @media(max-width:768px) {
+
+            .hero-box {
+                padding: 40px 25px;
+            }
+
+            .hero-box h1 {
+                font-size: 45px;
+            }
+
+            .hero-box p {
+                font-size: 18px;
+            }
+
+            .title,
+            .info h1 {
+                font-size: 38px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-box">
+
+            <h1>Farmer Learning Videos</h1>
+
+            <p>
+                Watch smart farming tutorials and improve crop quality,
+                water management and farming profits 🌱
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- VIDEOS -->
+
+    <h1 class="title">Popular Farming Videos</h1>
+
+    <section class="videos">
+
+        <div class="card">
+
+            <iframe src="https://www.youtube.com/embed/6oTurM7gESE" allowfullscreen></iframe>
+
+            <div class="content">
+
+                <h2>🌱 Organic Farming</h2>
+
+                <p>
+                    Learn natural farming methods and improve soil health.
+                </p>
+
+                <div class="tip">
+                    💡 Tip: Use natural compost for healthy crops.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <iframe src="https://www.youtube.com/embed/zpOULjyy-n8" allowfullscreen></iframe>
+
+            <div class="content">
+
+                <h2>🚜 Modern Machines</h2>
+
+                <p>
+                    See how farming machines save time and increase production.
+                </p>
+
+                <div class="tip">
+                    💡 Tip: Clean machines regularly for better performance.
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <iframe src="https://www.youtube.com/embed/ysz5S6PUM-U" allowfullscreen></iframe>
+
+            <div class="content">
+
+                <h2>💧 Water Saving</h2>
+
+                <p>
+                    Learn smart irrigation and water management techniques.
+                </p>
+
+                <div class="tip">
+                    💡 Tip: Water crops in morning for better growth.
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INFO -->
+
+    <section class="info">
+
+        <h1>Why This Website Helps Farmers</h1>
+
+        <p style="color:#444; line-height:1.9; font-size:18px;">
+            This platform helps farmers learn modern agriculture methods using
+            simple educational videos and smart farming tips.
+        </p>
+
+        <div class="info-grid">
+
+            <div class="info-card">
+                <h2>📈 Better Production</h2>
+                <p>Learn methods to improve crop quality and increase profits.</p>
+            </div>
+
+            <div class="info-card">
+                <h2>🌧 Weather Knowledge</h2>
+                <p>Understand weather conditions before farming activities.</p>
+            </div>
+
+            <div class="info-card">
+                <h2>🚜 Smart Technology</h2>
+                <p>Learn modern farming machines and techniques.</p>
+            </div>
+
+            <div class="info-card">
+                <h2>💰 Farmer Support</h2>
+                <p>Improve farming decisions using smart guidance.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MOVING TIPS -->
+
+    <div class="ticker">
+
+        <div class="ticker-text">
+
+            🌱 Daily Tip: Use organic fertilizer •
+            💧 Save water using drip irrigation •
+            🚜 Maintain farming machines regularly •
+            🌾 Protect crops during heavy rain •
+            📈 Check market prices daily •
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 AgroHelp India | Smart Farmer Learning Platform</p>
+
+    </footer>
+
+</body>
+
+</html>

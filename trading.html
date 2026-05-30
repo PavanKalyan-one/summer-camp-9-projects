@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AI TRADE X 2026</title>
+
+    <script src="https://s3.tradingview.com/tv.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+
+    <!-- LOADER -->
+
+    <div id="loader">
+
+        <h1>AI TRADE X</h1>
+
+    </div>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            AI TRADE X
+        </div>
+
+        <div class="menu-btn" id="menuBtn">
+            ☰
+        </div>
+
+        <nav class="nav-links" id="navLinks">
+
+            <a href="#home">Home</a>
+            <a href="#markets">Markets</a>
+            <a href="#signals">Signals</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#news">News</a>
+            <a href="#ai">AI Bot</a>
+
+        </nav>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <h1>
+            AI Powered Trading Platform
+        </h1>
+
+        <p>
+            Real-time crypto tracking, AI market analysis,
+            futuristic trading dashboard and advanced charts.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="btn primary" onclick="startTrading()">
+                Start Trading
+            </button>
+
+            <button class="btn secondary">
+                Live Market
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard" id="markets">
+
+        <!-- LEFT -->
+
+        <div>
+
+            <!-- CHART -->
+
+            <div class="card">
+
+                <h2>
+                    Live Trading Chart
+                </h2>
+
+                <div id="tradingview_chart" style="height:600px;"></div>
+
+            </div>
+
+            <!-- STATS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-box">
+
+                    <h3>Bitcoin</h3>
+
+                    <p id="btcPrice">$104,250</p>
+
+                    <span class="green">
+                        +4.5%
+                    </span>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <h3>Ethereum</h3>
+
+                    <p id="ethPrice">$5,430</p>
+
+                    <span class="green">
+                        +2.1%
+                    </span>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <h3>AI Confidence</h3>
+
+                    <p>92%</p>
+
+                    <span class="green">
+                        Bullish
+                    </span>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <h3>Fear & Greed</h3>
+
+                    <p>78</p>
+
+                    <span class="green">
+                        Greed
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+
+        <div>
+
+            <!-- SIGNAL -->
+
+            <div class="card" id="signals">
+
+                <h2>
+                    AI Signal
+                </h2>
+
+                <div class="signal-box buy" id="signalBox">
+
+                    BUY BTC 🚀
+
+                </div>
+
+                <div class="meter">
+
+                    <div class="fill"></div>
+
+                </div>
+
+            </div>
+
+            <!-- SEARCH -->
+
+            <div class="card search-box" style="margin-top:20px;">
+
+                <h2>
+                    Search Coin
+                </h2>
+
+                <input type="text" id="coinSearch" placeholder="Search BTC, ETH, SOL..." />
+
+            </div>
+
+            <!-- WATCHLIST -->
+
+            <div class="card watchlist" style="margin-top:20px;">
+
+                <h2>
+                    Watchlist
+                </h2>
+
+                <ul>
+
+                    <li>
+
+                        <span>BTC/USD</span>
+
+                        <span class="green">
+                            +3.8%
+                        </span>
+
+                    </li>
+
+                    <li>
+
+                        <span>ETH/USD</span>
+
+                        <span class="green">
+                            +2.1%
+                        </span>
+
+                    </li>
+
+                    <li>
+
+                        <span>SOL/USD</span>
+
+                        <span class="red">
+                            -1.4%
+                        </span>
+
+                    </li>
+
+                    <li>
+
+                        <span>XRP/USD</span>
+
+                        <span class="green">
+                            +5.7%
+                        </span>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- AI BOX -->
+
+            <div class="card ai-box" id="ai" style="margin-top:20px;">
+
+                <h2>
+                    AI Market Predictor
+                </h2>
+
+                <textarea id="userInput" placeholder="Ask about BTC, ETH, market crash..."></textarea>
+
+                <button onclick="predictMarket()">
+
+                    Analyze Market
+
+                </button>
+
+                <div class="prediction" id="predictionResult">
+
+                    AI waiting for your question...
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PORTFOLIO -->
+
+    <section class="portfolio" id="portfolio">
+
+        <div class="card">
+
+            <h2>
+                Portfolio Analytics
+            </h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-box">
+
+                    <h3>Total Balance</h3>
+
+                    <p>$24,500</p>
+
+                    <span class="green">
+                        +12%
+                    </span>
+
+                </div>
+
+                <div class="stat-box">
+
+                    <h3>Today's Profit</h3>
+
+                    <p>$1,250</p>
+
+                    <span class="green">
+                        +5.4%
+                    </span>
+
+                </div>
+
+            </div>
+
+            <canvas id="profitChart"></canvas>
+
+        </div>
+
+    </section>
+
+    <!-- NEWS -->
+
+    <section class="portfolio" id="news">
+
+        <div class="card news-box">
+
+            <h2>
+                Crypto News
+            </h2>
+
+            <div class="news-item">
+
+                🚀 Bitcoin breaks resistance level as crypto market turns bullish.
+
+            </div>
+
+            <div class="news-item">
+
+                ⚡ Ethereum ETF rumors increase market momentum.
+
+            </div>
+
+            <div class="news-item">
+
+                🔥 AI trading bots dominate 2026 crypto trading volume.
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 AI TRADE X — Advanced AI Trading Platform
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

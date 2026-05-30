@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Market Prices</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            background: #f3fff5;
+            overflow-x: hidden;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 60vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('https://htmlcolorcodes.com/assets/images/colors/light-green-color-solid-background-1920x1080.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 75px;
+            text-shadow: 0 0 20px black;
+        }
+
+        .hero p {
+            color: #eee;
+            font-size: 24px;
+            margin-top: 20px;
+        }
+
+        /* MARKET SECTION */
+
+        .market {
+            padding: 90px 8%;
+        }
+
+        /* MARKET INFO */
+
+        .market-info {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .market-info h1 {
+            color: #14532d;
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .market-info p {
+            color: #444;
+            line-height: 2;
+            font-size: 18px;
+        }
+
+        /* TABLE */
+
+        .table-box {
+            overflow-x: auto;
+            margin-top: 50px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        th {
+            background: #166534;
+            color: white;
+            padding: 22px;
+            font-size: 20px;
+        }
+
+        td {
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            font-size: 17px;
+        }
+
+        tr:hover {
+            background: #f0fdf4;
+        }
+
+        /* ANALYSIS CARDS */
+
+        .cards {
+            margin-top: 70px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h2 {
+            color: #166534;
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
+
+        .card p {
+            color: #444;
+            line-height: 1.9;
+            font-size: 17px;
+        }
+
+        /* PRICE ALERT */
+
+        .alert {
+            margin-top: 70px;
+            background: #14532d;
+            color: white;
+            padding: 40px;
+            border-radius: 30px;
+        }
+
+        .alert h1 {
+            margin-bottom: 20px;
+            font-size: 45px;
+        }
+
+        .alert p {
+            line-height: 2;
+            font-size: 18px;
+        }
+
+        /* TIPS */
+
+        .tips {
+            margin-top: 70px;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tips h1 {
+            color: #14532d;
+            margin-bottom: 30px;
+            font-size: 50px;
+        }
+
+        .tips ul {
+            padding-left: 30px;
+        }
+
+        .tips ul li {
+            margin: 18px 0;
+            color: #333;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            margin-top: 70px;
+            background: #14532d;
+            color: white;
+            text-align: center;
+            padding: 35px;
+        }
+
+        footer p {
+            font-size: 18px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px) {
+
+            .hero-content {
+                padding: 40px 25px;
+            }
+
+            .hero-content h1 {
+                font-size: 45px;
+            }
+
+            .hero-content p {
+                font-size: 18px;
+            }
+
+            .market-info h1 {
+                font-size: 40px;
+            }
+
+            .alert h1 {
+                font-size: 35px;
+            }
+
+            .tips h1 {
+                font-size: 35px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Smart Market Prices</h1>
+
+            <p>
+                Live crop market prices, farming analysis,
+                profit guidance and selling support for Indian farmers 💰
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- MARKET -->
+
+    <section class="market">
+
+        <div class="market-info">
+
+            <h1>📈 Today's Market Overview</h1>
+
+            <p>
+                Farmers can check the latest crop prices from different markets
+                across India. This system helps farmers understand market demand,
+                price changes, profit opportunities and the best selling time.
+                Using real-time market information helps farmers avoid losses
+                and increase earnings.
+            </p>
+
+            <!-- TABLE -->
+
+            <div class="table-box">
+
+                <table>
+
+                    <tr>
+                        <th>Crop</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Market</th>
+                        <th>Demand</th>
+                    </tr>
+
+                    <tr>
+                        <td>🌾 Rice</td>
+                        <td>₹2200</td>
+                        <td>⬆ High</td>
+                        <td>Guntur</td>
+                        <td>Very High</td>
+                    </tr>
+
+                    <tr>
+                        <td>🍅 Tomato</td>
+                        <td>₹1400</td>
+                        <td>⬇ Low</td>
+                        <td>Hyderabad</td>
+                        <td>Medium</td>
+                    </tr>
+
+                    <tr>
+                        <td>🧵 Cotton</td>
+                        <td>₹6200</td>
+                        <td>⬆ High</td>
+                        <td>Warangal</td>
+                        <td>High</td>
+                    </tr>
+
+                    <tr>
+                        <td>🌽 Maize</td>
+                        <td>₹1800</td>
+                        <td>➡ Stable</td>
+                        <td>Vijayawada</td>
+                        <td>Normal</td>
+                    </tr>
+
+                    <tr>
+                        <td>🥔 Potato</td>
+                        <td>₹2400</td>
+                        <td>⬆ Rising</td>
+                        <td>Bangalore</td>
+                        <td>High</td>
+                    </tr>
+
+                    <tr>
+                        <td>🧅 Onion</td>
+                        <td>₹3000</td>
+                        <td>⬇ Falling</td>
+                        <td>Pune</td>
+                        <td>Low</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <!-- CARDS -->
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h2>📊 Market Analysis</h2>
+
+                    <p>
+                        Track crop demand and understand which crops
+                        are generating higher profits in different markets.
+                        This helps farmers plan future farming decisions.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>🚛 Transport Guidance</h2>
+
+                    <p>
+                        Learn the best transportation methods to safely
+                        deliver crops to markets without quality damage
+                        or unnecessary expenses.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>💡 Smart Selling Tips</h2>
+
+                    <p>
+                        Farmers can use price trends and demand analysis
+                        to decide the best time for selling crops and
+                        maximizing profits.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h2>📱 Digital Market Access</h2>
+
+                    <p>
+                        Modern digital market systems help farmers connect
+                        directly with buyers and reduce middleman costs.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- TIPS -->
+
+            <div class="tips">
+
+                <h1>🌱 Farmer Profit Tips</h1>
+
+                <ul>
+
+                    <li>📈 Check market prices daily before selling crops</li>
+
+                    <li>🚜 Store crops safely to avoid quality damage</li>
+
+                    <li>💰 Sell during high-demand periods for better profits</li>
+
+                    <li>🌾 Compare prices from multiple markets nearby</li>
+
+                    <li>📦 Use proper packaging for transportation safety</li>
+
+                    <li>📱 Follow digital farming and e-market systems</li>
+
+                    <li>🧾 Keep records of crop production and expenses</li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 AgroHelp India | Smart Crop Market Intelligence</p>
+
+    </footer>
+
+</body>
+
+</html>

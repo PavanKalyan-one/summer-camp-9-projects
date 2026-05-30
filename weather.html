@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Weather System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            background: #e8fff0;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            width: 100%;
+            padding: 20px 8%;
+            background: #14532d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 60vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('https://htmlcolorcodes.com/assets/images/colors/light-green-color-solid-background-1920x1080.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 75px;
+            text-shadow: 0 0 20px black;
+        }
+
+        .hero p {
+            color: #eee;
+            font-size: 24px;
+            margin-top: 20px;
+        }
+
+        /* MAIN */
+
+        .main {
+            padding: 80px 8%;
+        }
+
+        /* LIVE WEATHER */
+
+        .live-weather {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .city h2 {
+            color: #14532d;
+            font-size: 50px;
+        }
+
+        .city p {
+            margin-top: 15px;
+            color: #555;
+            line-height: 1.8;
+            max-width: 700px;
+        }
+
+        .temp {
+            font-size: 100px;
+            color: #166534;
+            font-weight: bold;
+        }
+
+        /* CARDS */
+
+        .cards {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #f0fdf4;
+            padding: 30px;
+            border-radius: 25px;
+            transition: 0.4s;
+            border: 2px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #22c55e;
+        }
+
+        .card h3 {
+            color: #166534;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .card p {
+            color: #444;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* ALERT */
+
+        .alert {
+            margin-top: 50px;
+            background: #14532d;
+            color: white;
+            padding: 35px;
+            border-radius: 25px;
+        }
+
+        .alert h2 {
+            margin-bottom: 15px;
+            font-size: 35px;
+        }
+
+        .alert p {
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        /* FORECAST */
+
+        .forecast {
+            margin-top: 80px;
+        }
+
+        .forecast-title {
+            text-align: center;
+            color: #14532d;
+            font-size: 55px;
+            margin-bottom: 50px;
+        }
+
+        .days {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+        }
+
+        .day {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: 0.4s;
+        }
+
+        .day:hover {
+            transform: scale(1.05);
+        }
+
+        .day h2 {
+            color: #166534;
+            margin-bottom: 15px;
+            font-size: 30px;
+        }
+
+        .day .icon {
+            font-size: 50px;
+            margin: 15px 0;
+        }
+
+        .day p {
+            margin: 8px 0;
+            color: #444;
+        }
+
+        /* FARMER GUIDE */
+
+        .guide {
+            margin-top: 80px;
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .guide h1 {
+            color: #14532d;
+            margin-bottom: 25px;
+            font-size: 50px;
+        }
+
+        .guide p {
+            color: #444;
+            line-height: 2;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .guide ul {
+            padding-left: 25px;
+        }
+
+        .guide ul li {
+            margin: 15px 0;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #14532d;
+            color: white;
+            text-align: center;
+            padding: 35px;
+            margin-top: 70px;
+        }
+
+        footer p {
+            font-size: 18px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px) {
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .city h2 {
+                font-size: 35px;
+            }
+
+            .temp {
+                font-size: 70px;
+            }
+
+            .forecast-title {
+                font-size: 40px;
+            }
+
+            .guide h1 {
+                font-size: 35px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <section class="hero">
+
+        <div>
+
+            <h1>Smart Farmer Weather System</h1>
+
+            <p>
+                Advanced weather intelligence system helping Indian farmers
+                protect crops and improve farming decisions.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- MAIN -->
+
+    <section class="main">
+
+        <!-- LIVE WEATHER -->
+
+        <div class="live-weather">
+
+            <div class="top">
+
+                <div class="city">
+
+                    <h2>📍 Telangana</h2>
+
+                    <p>
+                        Current weather conditions are highly suitable for farming activities.
+                        Humidity and wind conditions are stable for irrigation, harvesting,
+                        and fertilizer spraying. Farmers are advised to continue crop monitoring.
+                    </p>
+
+                </div>
+
+                <div class="temp" id="temp">
+                    ☀ 32°C
+                </div>
+
+            </div>
+
+            <!-- CARDS -->
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>💧 Humidity</h3>
+
+                    <p>
+                        Humidity level is currently 68%.
+                        This moisture level supports rice crops,
+                        vegetables, and green plantations.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🌬 Wind Speed</h3>
+
+                    <p>
+                        Wind speed is 12 km/h.
+                        Safe conditions for pesticide spraying
+                        and crop watering activities.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🌧 Rain Probability</h3>
+
+                    <p>
+                        Only 10% rain chance today.
+                        Low possibility of crop damage
+                        or field flooding.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>☀ UV Index</h3>
+
+                    <p>
+                        Moderate sunlight intensity today.
+                        Good for grain drying and crop growth.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🌡 Soil Temperature</h3>
+
+                    <p>
+                        Soil temperature is healthy for
+                        seed growth and root development.
+                        Suitable for planting.
+                    </p>
+
+                </div>
+
+                <div class="card">
+
+                    <h3>🚜 Farming Suggestion</h3>
+
+                    <p>
+                        Best day for harvesting, irrigation,
+                        and fertilizer usage across most crops.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- ALERT -->
+
+            <div class="alert">
+
+                <h2>⚠ Important Farmer Alert</h2>
+
+                <p>
+                    Heavy rainfall and storms are expected in some districts
+                    within the next 72 hours. Farmers are advised to:
+                    <br><br>
+                    ✅ Protect harvested crops<br>
+                    ✅ Cover farming equipment<br>
+                    ✅ Check water drainage systems<br>
+                    ✅ Avoid pesticide spraying during strong winds
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- FORECAST -->
+
+        <div class="forecast">
+
+            <h1 class="forecast-title">7 Day Weather Forecast</h1>
+
+            <div class="days">
+
+                <div class="day">
+                    <h2>Monday</h2>
+                    <div class="icon">☀</div>
+                    <p>32°C</p>
+                    <p>Sunny Weather</p>
+                    <p>Good for harvesting</p>
+                </div>
+
+                <div class="day">
+                    <h2>Tuesday</h2>
+                    <div class="icon">🌧</div>
+                    <p>26°C</p>
+                    <p>Rain Expected</p>
+                    <p>Protect crops</p>
+                </div>
+
+                <div class="day">
+                    <h2>Wednesday</h2>
+                    <div class="icon">⛅</div>
+                    <p>29°C</p>
+                    <p>Cloudy Weather</p>
+                    <p>Normal farming</p>
+                </div>
+
+                <div class="day">
+                    <h2>Thursday</h2>
+                    <div class="icon">☀</div>
+                    <p>31°C</p>
+                    <p>Clear Sky</p>
+                    <p>Best for irrigation</p>
+                </div>
+
+                <div class="day">
+                    <h2>Friday</h2>
+                    <div class="icon">🌩</div>
+                    <p>24°C</p>
+                    <p>Storm Warning</p>
+                    <p>Stay alert</p>
+                </div>
+
+                <div class="day">
+                    <h2>Saturday</h2>
+                    <div class="icon">🌦</div>
+                    <p>27°C</p>
+                    <p>Light Rain</p>
+                    <p>Water management</p>
+                </div>
+
+                <div class="day">
+                    <h2>Sunday</h2>
+                    <div class="icon">☀</div>
+                    <p>33°C</p>
+                    <p>Hot Climate</p>
+                    <p>Increase watering</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FARMER GUIDE -->
+
+        <div class="guide">
+
+            <h1>🌱 Smart Farming Weather Guide</h1>
+
+            <p>
+                Weather conditions directly affect crop growth, irrigation,
+                soil quality, and harvesting. Farmers should regularly monitor
+                weather changes to avoid crop damage and increase productivity.
+            </p>
+
+            <p>
+                Using weather information helps farmers:
+            </p>
+
+            <ul>
+
+                <li>🌾 Plan irrigation schedules correctly</li>
+
+                <li>🌧 Protect crops before heavy rainfall</li>
+
+                <li>☀ Manage heat-sensitive plants safely</li>
+
+                <li>🚜 Select the best harvesting time</li>
+
+                <li>💧 Save water using smart irrigation</li>
+
+                <li>🧪 Apply fertilizers at correct timings</li>
+
+                <li>🌱 Improve crop quality and profits</li>
+
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 AgroHelp India | Advanced Weather Intelligence System</p>
+
+    </footer>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Features</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            background: #f4fff4;
+        }
+
+        /* HEADER */
+
+        .header {
+            width: 100%;
+            padding: 40px;
+            background: #14532d;
+            text-align: center;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 55px;
+        }
+
+        .header p {
+            margin-top: 15px;
+            font-size: 20px;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 80px 8%;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .content {
+            padding: 25px;
+        }
+
+        .content h2 {
+            color: #166534;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+
+        .content p {
+            color: #444;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .content ul {
+            padding-left: 20px;
+        }
+
+        .content ul li {
+            margin: 10px 0;
+            color: #333;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #14532d;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>AgroHelp Features</h1>
+
+        <p>Smart farming tools and support for Indian farmers 🌱</p>
+
+    </div>
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <div class="cards">
+
+            <!-- CARD 1 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1200&auto=format&fit=crop">
+
+                <div class="content">
+
+                    <h2>🌦 Weather Updates</h2>
+
+                    <p>
+                        Farmers can check daily weather conditions before farming activities.
+                        This helps protect crops and improve harvest quality.
+                    </p>
+
+                    <ul>
+                        <li>Live temperature updates</li>
+                        <li>Rain prediction alerts</li>
+                        <li>Wind speed information</li>
+                        <li>Season planning support</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?q=80&w=1200&auto=format&fit=crop">
+
+                <div class="content">
+
+                    <h2>🌱 Crop Guidance</h2>
+
+                    <p>
+                        Learn which crops grow better in different seasons and soil types.
+                        Useful for both new and experienced farmers.
+                    </p>
+
+                    <ul>
+                        <li>Seasonal crop suggestions</li>
+                        <li>Organic farming tips</li>
+                        <li>Soil improvement methods</li>
+                        <li>Water saving techniques</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 3 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=1200&auto=format&fit=crop">
+
+                <div class="content">
+
+                    <h2>💰 Market Prices</h2>
+
+                    <p>
+                        Check latest crop market prices from different locations.
+                        Helps farmers sell crops at better prices.
+                    </p>
+
+                    <ul>
+                        <li>Daily market updates</li>
+                        <li>Crop demand analysis</li>
+                        <li>Profit suggestions</li>
+                        <li>Price increase alerts</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 4 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1523741543316-beb7fc7023d8?q=80&w=1200&auto=format&fit=crop">
+
+                <div class="content">
+
+                    <h2>🎥 Video Tutorials</h2>
+
+                    <p>
+                        Watch educational farming videos and learn modern agriculture methods.
+                        Easy learning for all farmers.
+                    </p>
+
+                    <ul>
+                        <li>Modern farming videos</li>
+                        <li>Machine usage tutorials</li>
+                        <li>Fertilizer guides</li>
+                        <li>Pest control techniques</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 5 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?q=80&w=1200&auto=format&fit=crop">
+
+                <div class="content">
+
+                    <h2>🏛 Government Schemes</h2>
+
+                    <p>
+                        Get information about government schemes and support programs
+                        available for farmers in India.
+                    </p>
+
+                    <ul>
+                        <li>Subsidy information</li>
+                        <li>Loan support guides</li>
+                        <li>Insurance details</li>
+                        <li>Application instructions</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 6 -->
+
+            <div class="card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?q=80&w=1200&auto=format&fit=crop">
+
+                <div class="content">
+
+                    <h2>🧪 Fertilizer Guide</h2>
+
+                    <p>
+                        Understand proper fertilizer usage to improve crop growth and
+                        protect soil health.
+                    </p>
+
+                    <ul>
+                        <li>Best fertilizer suggestions</li>
+                        <li>Natural fertilizer tips</li>
+                        <li>Crop nutrition guides</li>
+                        <li>Soil health support</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 AgroHelp India | Smart Farmer Support Website</p>
+
+    </footer>
+
+</body>
+
+</html>

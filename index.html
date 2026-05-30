@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Support India</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial;
+        }
+
+        body {
+            background: #f4fff4;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #14532d;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #bbf7d0;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .hero-content h1 {
+            color: white;
+            font-size: 70px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px black;
+        }
+
+        .hero-content p {
+            color: #eee;
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+
+        .hero-content button {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            background: #22c55e;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.4s;
+            font-weight: bold;
+        }
+
+        .hero-content button:hover {
+            transform: scale(1.1);
+            background: #16a34a;
+        }
+
+        /* FEATURES */
+
+        .features {
+            padding: 100px 8%;
+        }
+
+        .title {
+            text-align: center;
+            font-size: 50px;
+            color: #14532d;
+            margin-bottom: 60px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h2 {
+            color: #166534;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* WEATHER */
+
+        .weather {
+            padding: 100px 8%;
+            background: #dcfce7;
+            text-align: center;
+        }
+
+        .weather-box {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .weather-box h2 {
+            color: #166534;
+            margin-bottom: 20px;
+        }
+
+        .weather-info {
+            font-size: 24px;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        /* MARKET */
+
+        .market {
+            padding: 100px 8%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        table th {
+            background: #166534;
+            color: white;
+            padding: 15px;
+        }
+
+        table td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        /* VIDEO */
+
+        .video {
+            padding: 100px 8%;
+            text-align: center;
+            background: #dcfce7;
+        }
+
+        .video iframe {
+            width: 90%;
+            max-width: 800px;
+            height: 450px;
+            border: none;
+            border-radius: 20px;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            padding: 100px 8%;
+        }
+
+        .contact-box {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: none;
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+
+        .contact-box button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #16a34a;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #14532d;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        /* MOBILE */
+
+        @media(max-width:768px) {
+
+            .hero-content h1 {
+                font-size: 45px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .video iframe {
+                height: 250px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">AgroHelp</div>
+
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="weather.html">Weather</a></li>
+
+            <li><a href="market.html">Market</a></li>
+
+            <li><a href="video.html">Videos</a></li>
+
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Smart Farmer Support</h1>
+
+            <p>Helping Indian farmers with weather updates, crop tips and market prices.</p>
+
+            <button onclick="welcome()">Explore Now</button>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="features">
+
+        <h1 class="title">Our Features</h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <h2>🌦 Weather Info</h2>
+                <p>Check live weather conditions for better farming decisions.</p>
+            </div>
+
+            <div class="card">
+                <h2>🌱 Crop Tips</h2>
+                <p>Get smart farming advice and seasonal crop suggestions.</p>
+            </div>
+
+            <div class="card">
+                <h2>💰 Market Prices</h2>
+                <p>Know latest crop market prices instantly.</p>
+            </div>
+
+            <div class="card">
+                <h2>🧪 Fertilizer Guide</h2>
+                <p>Learn best fertilizer usage for healthy crops.</p>
+            </div>
+
+            <div class="card">
+                <h2>🏛 Government Schemes</h2>
+                <p>Information about farmer support schemes and benefits.</p>
+            </div>
+
+            <div class="card">
+                <h2>🎥 Video Tutorials</h2>
+                <p>Watch farming tutorials and agriculture guides.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WEATHER -->
+
+    <section class="weather">
+
+        <h1 class="title">Today's Weather</h1>
+
+        <div class="weather-box">
+
+            <h2>Andhra Pradesh</h2>
+
+            <div class="weather-info" id="weather">
+                ☀ Sunny | 32°C
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MARKET -->
+
+    <section class="market">
+
+        <h1 class="title">Market Prices</h1>
+
+        <table>
+
+            <tr>
+                <th>Crop</th>
+                <th>Price</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>Rice</td>
+                <td>₹2200</td>
+                <td>⬆ High</td>
+            </tr>
+
+            <tr>
+                <td>Tomato</td>
+                <td>₹1400</td>
+                <td>⬇ Low</td>
+            </tr>
+
+            <tr>
+                <td>Cotton</td>
+                <td>₹6200</td>
+                <td>⬆ High</td>
+            </tr>
+
+            <tr>
+                <td>Maize</td>
+                <td>₹1800</td>
+                <td>➡ Stable</td>
+            </tr>
+
+        </table>
+
+    </section>
+
+    <!-- VIDEO -->
+
+    <section class="video">
+
+        <h1 class="title">Farmer Tutorial</h1>
+
+        <iframe src="https://www.youtube.com/embed/6oTurM7gESE" allowfullscreen></iframe>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact">
+
+        <h1 class="title">Contact Us</h1>
+
+        <div class="contact-box">
+
+            <input type="text" placeholder="Your Name">
+
+            <input type="email" placeholder="Your Email">
+
+            <textarea rows="5" placeholder="Your Message"></textarea>
+
+            <button onclick="sendMessage()">Send Message</button>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 AgroHelp India | Farmer Support Website</p>
+
+    </footer>
+
+    <script>
+
+        function welcome() {
+            alert("Welcome to AgroHelp 🌱");
+        }
+
+        function sendMessage() {
+            alert("Message Sent Successfully ✅");
+        }
+
+        /* Fake Weather Change */
+
+        let weather = document.getElementById("weather");
+
+        let data = [
+            "☀ Sunny | 32°C",
+            "🌧 Rainy | 26°C",
+            "⛅ Cloudy | 29°C",
+            "🌩 Storm | 24°C"
+        ];
+
+        let index = 0;
+
+        setInterval(() => {
+
+            index++;
+
+            if (index >= data.length) {
+                index = 0;
+            }
+
+            weather.innerHTML = data[index];
+
+        }, 3000);
+
+    </script>
+
+</body>
+
+</html>
